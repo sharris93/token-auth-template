@@ -6,7 +6,6 @@ import mongoose from 'mongoose'
 // Middlware
 import notFoundHandler from './middleware/notFoundHandler.js'
 import errorHandler from './middleware/errorHandler.js'
-import verifyToken from './middleware/verifyToken.js'
 
 // Routers
 import userRouter from './controllers/users.js'
@@ -19,12 +18,6 @@ app.use(express.json())
 app.use(morgan('dev'))
 
 // * Routes
-
-// Protected route example (useable for any routes you want to ensure authentication)
-app.get('/protected-route', verifyToken, (req, res, next) => {
-  return res.json({ message: 'HIT PROTECTED ROUTE' })
-})
-
 app.use('/api/auth', userRouter)
 
 // Error handler routes
